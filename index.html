@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessible Classroom Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">📚 AccessLearn</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#captions">Live Captions</a>
+            <a href="#speech">Text to Speech</a>
+            <a href="#summary">Summary</a>
+        </nav>
+
+        <button id="contrastBtn" class="contrast-btn">
+            ◐ Contrast
+        </button>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="tag">LEARNING FOR EVERYONE</span>
+
+            <h1>Every Student Deserves<br>
+                an Equal Opportunity.</h1>
+
+            <p>
+                An accessible classroom assistant that helps students
+                learn through live captions, voice assistance and
+                simplified lecture summaries.
+            </p>
+
+            <a href="#captions" class="primary-btn">
+                Get Started →
+            </a>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-icon">🎓</div>
+            <h3>Learn Without Limits</h3>
+            <p>Listen, read and understand at your own pace.</p>
+            <div class="hero-stat">
+                <span>🎤 Live Captions</span>
+                <span>🔊 Voice Support</span>
+                <span>📝 Easy Summaries</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features">
+        <h2>Our Learning Tools</h2>
+        <p class="section-subtitle">
+            Choose the tool that helps you learn better.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue">🎤</div>
+                <h3>Live Captions</h3>
+                <p>Convert spoken lectures into readable text.</p>
+                <a href="#captions">Explore →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon purple">🔊</div>
+                <h3>Text to Speech</h3>
+                <p>Listen to written lecture content.</p>
+                <a href="#speech">Explore →</a>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon green">📝</div>
+                <h3>Easy Summary</h3>
+                <p>Understand long notes using simple key points.</p>
+                <a href="#summary">Explore →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Captions -->
+    <section class="tool-section" id="captions">
+        <div class="section-heading">
+            <span class="tag">TOOL 01</span>
+            <h2>Live Lecture Captions</h2>
+            <p>Convert your teacher's speech into text in real time.</p>
+        </div>
+
+        <div class="tool-card">
+            <div class="tool-top">
+                <h3>🎤 Speech Recognition</h3>
+                <span id="micStatus" class="status">Not Started</span>
+            </div>
+
+            <label for="language">Select Language</label>
+            <select id="language">
+                <option value="en-IN">English (India)</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="kn-IN">Kannada</option>
+            </select>
+
+            <div class="caption-display" id="captionOutput"
+                 aria-live="polite">
+                Your live captions will appear here...
+            </div>
+
+            <div class="button-group">
+                <button id="startBtn" class="primary-btn">
+                    🎤 Start Captions
+                </button>
+
+                <button id="stopBtn" class="secondary-btn">
+                    Stop
+                </button>
+
+                <button id="clearCaptionBtn" class="light-btn">
+                    Clear
+                </button>
+            </div>
+
+            <p class="help-text">
+                Allow microphone permission when your browser asks.
+            </p>
+        </div>
+    </section>
+
+    <!-- Text to Speech -->
+    <section class="tool-section alternate" id="speech">
+        <div class="section-heading">
+            <span class="tag">TOOL 02</span>
+            <h2>Text to Speech</h2>
+            <p>Enter your lecture notes and listen to them.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>🔊 Listen to Your Text</h3>
+
+            <label for="speechText">Enter your text</label>
+            <textarea id="speechText"
+                placeholder="Type your lecture notes here..."></textarea>
+
+            <label for="voiceRate">Speaking Speed</label>
+            <input type="range" id="voiceRate"
+                min="0.5" max="2" step="0.1" value="1">
+
+            <div class="button-group">
+                <button id="speakBtn" class="primary-btn">
+                    ▶ Listen
+                </button>
+
+                <button id="pauseBtn" class="secondary-btn">
+                    ⏸ Pause
+                </button>
+
+                <button id="resumeBtn" class="secondary-btn">
+                    ▶ Resume
+                </button>
+
+                <button id="cancelBtn" class="light-btn">
+                    ■ Stop
+                </button>
+            </div>
+            <p id="speechStatus" class="help-text" aria-live="polite">
+                Ready to read your text.
+            </p>
+        </div>
+    </section>
+
+    <!-- Simplified Summary -->
+    <section class="tool-section" id="summary">
+        <div class="section-heading">
+            <span class="tag">TOOL 03</span>
+            <h2>Simplified Lecture Summary</h2>
+            <p>Turn lengthy lecture notes into shorter key points.</p>
+        </div>
+
+        <div class="tool-card">
+            <h3>📝 Create Your Summary</h3>
+
+            <label for="lectureText">Paste your lecture notes</label>
+            <textarea id="lectureText"
+                placeholder="Paste your lecture content here..."></textarea>
+
+            <div class="button-group">
+                <button id="summaryBtn" class="primary-btn">
+                    ✨ Simplify Notes
+                </button>
+
+                <button id="clearSummaryBtn" class="light-btn">
+                    Clear
+                </button>
+            </div>
+
+            <div class="summary-result">
+                <h3>📖 Your Easy Summary</h3>
+                <div id="summaryOutput" aria-live="polite">
+                    Your simplified summary will appear here.
+                </div>
+            </div>
+
+            <button id="downloadBtn" class="secondary-btn">
+                ⬇ Download Notes
+            </button>
+        </div>
+    </section>
+
+    <!-- Accessibility Settings -->
+    <section class="accessibility-section">
+        <h2>Accessibility Settings</h2>
+        <p>Customize your learning experience.</p>
+
+        <div class="settings">
+            <button id="increaseFont">A+ Increase Text</button>
+            <button id="decreaseFont">A- Decrease Text</button>
+            <button id="resetFont">Reset Text Size</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h3>📚 AccessLearn</h3>
+        <p>Making education accessible for everyone.</p>
+        <p>Accessible Classroom Assistant | Student Project</p>
+        <p>© 2026 All Rights Reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
